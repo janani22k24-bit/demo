@@ -92,4 +92,40 @@ void main() {
     expect(find.text('3 / 4'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
   });
+
+  testWidgets('Create habit flow adds new habit to dashboard',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: HomeDashboardScreen(),
+      ),
+    );
+
+    await tester.tap(find.byKey(const Key('addHabitFab')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Create Habit'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('habitNameField')),
+      'Evening Meditation',
+    );
+    await tester.tap(find.byKey(const Key('category_Mindfulness')));
+    await tester.enterText(
+      find.byKey(const Key('habitGoalField')),
+      '10 Mins',
+    );
+
+    await tester.tap(find.byKey(const Key('saveHabitButton')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2 / 5'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Evening Meditation'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Evening Meditation'), findsOneWidget);
+    expect(find.text('Mindfulness • Goal: 10 Mins'), findsOneWidget);
+  });
 }

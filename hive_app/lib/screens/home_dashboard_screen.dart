@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'create_habit_screen.dart';
 
 class DailyHabit {
   final String id;
   final String title;
   final String category;
+  final String dailyGoal;
   bool isCompleted;
 
   DailyHabit({
     required this.id,
     required this.title,
     required this.category,
+    required this.dailyGoal,
     this.isCompleted = false,
   });
 }
@@ -27,24 +30,28 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
       id: '1',
       title: 'Morning Hydration',
       category: 'Health',
+      dailyGoal: '2 Liters',
       isCompleted: true,
     ),
     DailyHabit(
       id: '2',
       title: '20 Min Deep Focus',
       category: 'Productivity',
+      dailyGoal: '20 Mins',
       isCompleted: true,
     ),
     DailyHabit(
       id: '3',
       title: 'Read 15 Pages',
       category: 'Growth',
+      dailyGoal: '15 Pages',
       isCompleted: false,
     ),
     DailyHabit(
       id: '4',
       title: 'Evening Walk',
       category: 'Fitness',
+      dailyGoal: '30 Mins',
       isCompleted: false,
     ),
   ];
@@ -73,6 +80,22 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           ),
         ),
         centerTitle: true,
+      ),
+      floatingActionButton: FloatingActionButton(
+        key: const Key('addHabitFab'),
+        backgroundColor: const Color(0xFFFFB800),
+        foregroundColor: const Color(0xFF0D0F14),
+        onPressed: () async {
+          final newHabit = await Navigator.of(context).push<DailyHabit>(
+            MaterialPageRoute(builder: (_) => const CreateHabitScreen()),
+          );
+          if (newHabit != null && mounted) {
+            setState(() {
+              _habits.add(newHabit);
+            });
+          }
+        },
+        child: const Icon(Icons.add),
       ),
       body: SafeArea(
         child: ListView(
@@ -218,7 +241,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                habit.category,
+                                '${habit.category} • Goal: ${habit.dailyGoal}',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.white.withValues(alpha: 0.45),
