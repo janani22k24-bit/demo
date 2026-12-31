@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/home_dashboard_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/splash_screen.dart';
 
@@ -25,23 +26,7 @@ class HiveApp extends StatelessWidget {
       ),
       home: const SplashScreen(
         nextScreen: LoginScreen(
-          nextScreen: HomeScreen(),
-        ),
-      ),
-    );
-  }
-}
-
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          'Welcome to HIVE',
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          nextScreen: HomeDashboardScreen(),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_app/main.dart';
+import 'package:hive_app/screens/home_dashboard_screen.dart';
 import 'package:hive_app/screens/login_screen.dart';
 import 'package:hive_app/screens/registration_screen.dart';
 
@@ -14,7 +15,7 @@ void main() {
   testWidgets('Registration screen validates and submits', (WidgetTester tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: RegistrationScreen(nextScreen: HomeScreen()),
+        home: RegistrationScreen(nextScreen: HomeDashboardScreen()),
       ),
     );
 
@@ -29,14 +30,14 @@ void main() {
     await tester.tap(find.byKey(const Key('registerButton')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
 
-    expect(find.text('Welcome to HIVE'), findsOneWidget);
+    expect(find.text('Daily Habits'), findsOneWidget);
   });
 
   testWidgets('Login screen validates, opens forgot password, and signs in',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: LoginScreen(nextScreen: HomeScreen()),
+        home: LoginScreen(nextScreen: HomeDashboardScreen()),
       ),
     );
 
@@ -66,6 +67,29 @@ void main() {
     await tester.tap(find.byKey(const Key('loginButton')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
 
-    expect(find.text('Welcome to HIVE'), findsOneWidget);
+    expect(find.text('Daily Habits'), findsOneWidget);
+  });
+
+  testWidgets('Home dashboard shows habits, completed tasks, progress, and streaks',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: HomeDashboardScreen(),
+      ),
+    );
+
+    expect(find.text('Completed Tasks'), findsOneWidget);
+    expect(find.text('Streaks'), findsOneWidget);
+    expect(find.text('Progress'), findsOneWidget);
+    expect(find.text('Daily Habits'), findsOneWidget);
+    expect(find.text('2 / 4'), findsOneWidget);
+    expect(find.text('50%'), findsOneWidget);
+    expect(find.text('7 Days'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('habit_3')));
+    await tester.pump();
+
+    expect(find.text('3 / 4'), findsOneWidget);
+    expect(find.text('75%'), findsOneWidget);
   });
 }
