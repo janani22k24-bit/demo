@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'home_dashboard_screen.dart';
 
 class CreateHabitScreen extends StatefulWidget {
-  const CreateHabitScreen({super.key});
+  final DailyHabit? initialHabit;
+
+  const CreateHabitScreen({super.key, this.initialHabit});
 
   @override
   State<CreateHabitScreen> createState() => _CreateHabitScreenState();
@@ -22,6 +24,21 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
   ];
   String _selectedCategory = 'Health';
 
+  bool get _isEditing => widget.initialHabit != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final habit = widget.initialHabit;
+    if (habit != null) {
+      _nameController.text = habit.title;
+      _goalController.text = habit.dailyGoal;
+      if (_categories.contains(habit.category)) {
+        _selectedCategory = habit.category;
+      }
+    }
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -33,10 +50,12 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final newHabit = DailyHabit(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: widget.initialHabit?.id ??
+          DateTime.now().millisecondsSinceEpoch.toString(),
       title: _nameController.text.trim(),
       category: _selectedCategory,
       dailyGoal: _goalController.text.trim(),
+      isCompleted: widget.initialHabit?.isCompleted ?? false,
     );
 
     Navigator.of(context).pop(newHabit);
@@ -81,9 +100,9 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF0D0F14),
         elevation: 0,
-        title: const Text(
-          'Create Habit',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        title: Text(
+          _isEditing ? 'Edit Habit' : 'Create Habit',
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -187,7 +206,7 @@ class _CreateHabitScreenState extends State<CreateHabitScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    child: const Text('Save Habit'),
+                    child: Text(_isEditing ? 'Update Habit' : 'Save Habit'),
                   ),
                 ),
               ],

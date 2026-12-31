@@ -250,6 +250,45 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                             ],
                           ),
                         ),
+                        IconButton(
+                          key: Key('edit_habit_${habit.id}'),
+                          icon: Icon(
+                            Icons.edit_outlined,
+                            size: 20,
+                            color: Colors.white.withValues(alpha: 0.6),
+                          ),
+                          onPressed: () async {
+                            final updated =
+                                await Navigator.of(context).push<DailyHabit>(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    CreateHabitScreen(initialHabit: habit),
+                              ),
+                            );
+                            if (updated != null && mounted) {
+                              setState(() {
+                                final idx = _habits
+                                    .indexWhere((h) => h.id == habit.id);
+                                if (idx != -1) {
+                                  _habits[idx] = updated;
+                                }
+                              });
+                            }
+                          },
+                        ),
+                        IconButton(
+                          key: Key('delete_habit_${habit.id}'),
+                          icon: Icon(
+                            Icons.delete_outline,
+                            size: 20,
+                            color: Colors.redAccent.withValues(alpha: 0.8),
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _habits.removeWhere((h) => h.id == habit.id);
+                            });
+                          },
+                        ),
                       ],
                     ),
                   ),

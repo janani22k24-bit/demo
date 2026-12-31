@@ -128,4 +128,35 @@ void main() {
     expect(find.text('Evening Meditation'), findsOneWidget);
     expect(find.text('Mindfulness • Goal: 10 Mins'), findsOneWidget);
   });
+
+  testWidgets('Manage habits supports editing and deleting habits',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: HomeDashboardScreen(),
+      ),
+    );
+
+    // Edit habit 1
+    await tester.tap(find.byKey(const Key('edit_habit_1')));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit Habit'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('habitNameField')),
+      'Morning Water',
+    );
+    await tester.tap(find.byKey(const Key('saveHabitButton')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Morning Water'), findsOneWidget);
+    expect(find.text('Morning Hydration'), findsNothing);
+
+    // Delete habit 2
+    await tester.tap(find.byKey(const Key('delete_habit_2')));
+    await tester.pump();
+
+    expect(find.text('20 Min Deep Focus'), findsNothing);
+    expect(find.text('1 / 3'), findsOneWidget);
+  });
 }
