@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/registration_screen.dart';
 import 'screens/splash_screen.dart';
 
 void main() {
@@ -23,7 +24,9 @@ class HiveApp extends StatelessWidget {
         useMaterial3: true,
       ),
       home: const SplashScreen(
-        nextScreen: HomeScreen(),
+        nextScreen: RegistrationScreen(
+          nextScreen: HomeScreen(),
+        ),
       ),
     );
   }
